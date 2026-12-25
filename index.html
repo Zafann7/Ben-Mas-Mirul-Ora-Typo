@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Target kerja kafe</title>
+<meta name="claude:search" content="Dasbor target pekerjaan kafe: ringkasan progres, deadline terdekat, beban kerja per area, form input tugas, dan jadwal Gantt yang bisa diunduh ke Excel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#e4e3e2;--card:#f1f0ef;--in:#fff;--fg:#1b1a19;--muted:#6d6a67;--off:#dcdbda;--or:#e25303;--or2:#fdb38a;--or3:#ffe8c9;--dark:#181716;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171615;--card:#222120;--in:#2d2b2a;--fg:#f0eeec;--muted:#a29e9a;--off:#393735;--or2:#a95a32;--or3:#5a4630;--dark:#0c0b0b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171615;--card:#222120;--in:#2d2b2a;--fg:#f0eeec;--muted:#a29e9a;--off:#393735;--or2:#a95a32;--or3:#5a4630;--dark:#0c0b0b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px Manrope,system-ui,sans-serif;padding:20px 16px}
+main{max-width:1150px;margin:auto}
+[hidden]{display:none!important}
+h1{font-size:26px;font-weight:500;margin:0}
+h2{font-size:17px;font-weight:500;margin:0 0 14px}
+header,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+nav{display:flex;gap:4px;background:var(--card);border-radius:30px;padding:4px}
+nav a{padding:8px 16px;border-radius:30px;color:var(--muted);text-decoration:none}
+nav a.on{background:var(--in);color:var(--or);font-weight:700}
+small,.mut{color:var(--muted);font-size:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr);margin-top:16px}
+.card{background:var(--card);border-radius:18px;padding:16px;min-width:0}
+.kpi{min-height:140px;display:flex;flex-direction:column;justify-content:flex-end}
+.kpi b{font-size:30px}
+.kpi.hero{background:linear-gradient(160deg,#e25303 30%,#f0922b 60%,#3a2a22);color:#fff}
+.wide{grid-column:span 3}
+.full{grid-column:1/-1}
+.seg{display:flex;gap:4px;height:40px;margin:10px 0}
+.seg i{border-radius:9px;min-width:0}
+.dark{background:var(--dark);color:#fff;border-radius:20px;padding:18px;box-shadow:0 -9px 0 -3px #7775}
+.dark small{color:#aaa}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;overflow-wrap:anywhere}
+.cek{width:26px;height:26px;flex:none;border-radius:50%;border:0;background:#6666;color:#fff;cursor:pointer;padding:0}
+.cek.ya{background:#a87a22}
+.scroll{overflow:auto}
+table{border-collapse:separate;border-spacing:3px;width:100%}
+th{font-weight:500;font-size:12px;color:var(--muted);text-align:left;white-space:nowrap}
+td.h{height:28px;min-width:26px;border-radius:7px;background:var(--off);text-align:center;font-size:11px}
+td.l1{background:var(--or2)}td.l2{background:var(--or);color:#fff}
+.form{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+label{display:grid;gap:5px;font-size:12px;color:var(--muted)}
+input,textarea{font:inherit;color:var(--fg);background:var(--in);border:1px solid var(--off);border-radius:10px;padding:10px;width:100%;min-width:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:20px;padding:9px 16px;background:var(--off);color:var(--fg)}
+button.utama{background:var(--or);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.split{grid-column:span 2}
+#gantt th,#gantt td{min-width:24px}
+#gantt td.nm{min-width:170px;font-size:13px}
+.tag{font-size:11px;padding:3px 9px;border-radius:20px;background:var(--or3);white-space:nowrap}
+.tag.Terlambat{background:var(--or);color:#fff}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.wide,.split{grid-column:1/-1}.side{grid-column:1/-1}}
+@media(max-width:480px){.form{grid-template-columns:1fr}}
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+nav a.on{view-transition-name:pil}
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:var(--ease)}
+.card{animation:naik .6s var(--ease) backwards;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}.card:nth-child(5){animation-delay:.24s}.card:nth-child(6){animation-delay:.3s}.card:nth-child(7){animation-delay:.36s}
+.kpi:hover{transform:translateY(-4px);box-shadow:0 12px 24px #0002}
+.seg i{transition:flex-grow .8s var(--ease),background-color .4s}
+button,nav a,input,textarea{transition:transform .25s var(--ease),background-color .25s,color .25s,border-color .25s}
+button:active:not(:disabled){transform:scale(.93)}
+td.h{transition:background-color .4s}
+.cek.pop{animation:pop .45s var(--ease)}
+@keyframes naik{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@keyframes pop{40%{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+main{max-width:none;display:flex;flex-direction:column;min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+#catatan:empty{display:none}
+section.grid{flex:1}
+.card:not(.kpi){display:flex;flex-direction:column}
+.card>h2,.card>.row,.card>button{flex:none}
+.side .dark{flex:1}
+#ringkasan .wide .scroll,#jadwal .scroll{flex:1}
+#panas,#panas+*{width:100%}
+#panas{height:100%}
+@media(min-width:801px){#ringkasan{grid-template-rows:auto 1fr 1fr}#ringkasan .side{grid-column:4;grid-row:1/4!important}}
+@media(max-width:800px){#ringkasan .card:nth-child(3),#ringkasan .card:last-child{grid-column:1/-1}}
+</style></head><body><main>
+<header>
+ <b id="merek" style="font-size:18px"></b>
+ <nav><a href="#ringkasan">Ringkasan</a><a href="#input">Input</a><a href="#jadwal">Jadwal</a></nav>
+ <small id="status" role="status">Memuat…</small>
+</header>
+<div class="row" style="justify-content:flex-start;margin-top:16px"><h1 id="hal"></h1><small id="tgl"></small></div>
+<p class="mut" id="catatan"></p>
+
+<section id="ringkasan" class="grid">
+ <div class="card kpi hero">Total pekerjaan<b id="kTotal">0</b></div>
+ <div class="card kpi">Sedang berjalan<b id="kJalan">0</b></div>
+ <div class="card kpi">Terlambat<b id="kTelat">0</b></div>
+ <div class="card side" style="grid-row:span 2">
+  <div class="row"><h2>Progres</h2><b id="persen" style="font-size:20px">0%</b></div>
+  <div class="seg" id="seg"></div><small id="legenda"></small>
+  <div class="dark" style="margin-top:24px"><h2>Deadline terdekat</h2><div id="dekat"></div></div>
+ </div>
+ <div class="card wide"><h2>Beban kerja per area, 14 hari ke depan</h2><div class="scroll"><table id="panas"></table></div><small>Angka menunjukkan jumlah pekerjaan yang belum selesai pada hari itu.</small></div>
+ <div class="card split"><h2>Dikerjakan hari ini</h2><div id="hariIni"></div></div>
+ <div class="card"><h2>Tugas per orang</h2><div id="orang"></div></div>
+</section>
+
+<section id="input" class="grid">
+ <div class="card split"><h2 id="judulForm">Tambah pekerjaan</h2>
+  <div class="form">
+   <label>Penanggung jawab<input id="nama" placeholder="Nama"></label>
+   <label>Area<input id="area" list="daftarArea" placeholder="Indoor, Bar, Dapur…"></label>
+   <label style="grid-column:1/-1">Pekerjaan<textarea id="kerja" rows="3" placeholder="Tulis pekerjaan"></textarea></label>
+   <label>Mulai<input type="date" id="tglMulai"></label>
+   <label>Selesai (deadline)<input type="date" id="tglSelesai"></label>
+  </div>
+  <p id="galat" role="alert" style="color:var(--or)"></p>
+  <button class="utama" id="simpan">Simpan pekerjaan</button> <button id="batal" hidden>Batal ubah</button>
+ </div>
+ <div class="card split"><h2>Semua pekerjaan</h2><div id="daftar"></div></div>
+ <datalist id="daftarArea"><option value="Indoor"><option value="Outdoor"><option value="Bar"><option value="Dapur"><option value="Kasir"><option value="Lantai 2"></datalist>
+</section>
+
+<section id="jadwal" class="grid">
+ <div class="card full">
+  <div class="form">
+   <label style="grid-column:1/-1">Judul<input id="judul"></label>
+   <label>Kalender dari<input type="date" id="dari"></label>
+   <label>sampai<input type="date" id="sampai"></label>
+  </div>
+  <p><button class="utama" id="unduh" hidden>Unduh Excel</button></p>
+  <div class="scroll" style="max-height:65vh"><table id="gantt"></table></div>
+ </div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+const KEY='targetKafe',$=id=>document.getElementById(id),FIELD=['nama','area','kerja','tglMulai','tglSelesai'];
+const data=new Map(),antre=new Map(),atur={judul:'Target Pekerjaan Zarafa Arena',dari:'2026-12-26',sampai:'2027-02-28'};
+let db=null,downloads=null,bolehTulis=true,siap=false,edit=null,yakin=null,pop=null;
+const tenang=matchMedia('(prefers-reduced-motion:reduce)');
+function angka(el,ke,akhiran=''){
+  if(el.dataset.ke===String(ke))return;
+  const dari=Number(el.dataset.ke)||0;el.dataset.ke=ke;let mulai;
+  if(tenang.matches){el.textContent=ke+akhiran;return}
+  const langkah=t=>{if(el.dataset.ke!==String(ke))return;mulai??=t;const p=Math.min((t-mulai)/700,1);el.textContent=Math.round(dari+(ke-dari)*(1-(1-p)**3))+akhiran;if(p<1)requestAnimationFrame(langkah)};
+  requestAnimationFrame(langkah);
+}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const kini=()=>iso(Date.now()-new Date().getTimezoneOffset()*6e4);
+const fmt=(d,o={day:'numeric',month:'short'})=>d?new Date(d).toLocaleDateString('id-ID',{...o,timeZone:'UTC'}):'-';
+const rentang=r=>{const a=r.tglMulai||r.tglSelesai,b=r.tglSelesai||r.tglMulai;return a&&a<=b?[a,b]:null};
+function statusTugas(r){const x=rentang(r),h=kini();if(r.beres)return'Selesai';if(x&&x[1]<h)return'Terlambat';if(x&&x[0]<=h)return'Berjalan';return'Belum mulai'}
+const urut=()=>[...data].sort((a,b)=>(a[1].dibuat||0)-(b[1].dibuat||0));
+function hariKalender(){const h=[];for(let t=Date.parse(atur.dari);t<=Date.parse(atur.sampai)&&h.length<200;t+=864e5)h.push(iso(t));return h}
+const kosong=t=>'<p class="mut">'+t+'</p>';
+const info=r=>'<span><b>'+esc(r.kerja||'(tanpa judul)')+'</b><br><small>'+esc([r.nama,r.area].filter(Boolean).join(', ')||'Belum ada penanggung jawab')+'. Deadline '+fmt(r.tglSelesai||r.tglMulai)+'</small></span>';
+const cek=(id,r)=>'<button class="cek'+(r.beres?' ya':'')+(pop===id?' pop':'')+'" data-cek="'+esc(id)+'" aria-label="Tandai selesai" aria-pressed="'+!!r.beres+'"'+(bolehTulis?'':' disabled')+'>✓</button>';
+const tag=r=>{const s=statusTugas(r);return'<span class="tag '+s+'">'+s+'</span>'};
+
+function render(){
+  const semua=urut(),h=kini(),n=semua.length;
+  const jml={Selesai:0,Berjalan:0,Terlambat:0,'Belum mulai':0};semua.forEach(([,r])=>jml[statusTugas(r)]++);
+  $('merek').textContent=atur.judul;
+  angka($('kTotal'),n);angka($('kJalan'),jml.Berjalan);angka($('kTelat'),jml.Terlambat);
+  angka($('persen'),n?Math.round(jml.Selesai/n*100):0,'%');
+  const bagian=[['Selesai','var(--or)'],['Berjalan','var(--or2)'],['Belum mulai','var(--or3)'],['Terlambat','var(--dark)']];
+  if(!$('seg').children.length)$('seg').innerHTML='<i></i>'.repeat(bagian.length);
+  bagian.forEach(([k,w],i)=>Object.assign($('seg').children[i].style,{backgroundColor:n?w:'var(--off)',flexGrow:n?jml[k]:1,flexBasis:'0'}));
+  $('legenda').textContent=bagian.map(([k])=>k+' '+jml[k]).join(', ');
+  const dekat=semua.filter(([,r])=>!r.beres&&rentang(r)).sort((a,b)=>rentang(a[1])[1].localeCompare(rentang(b[1])[1])).slice(0,5);
+  $('dekat').innerHTML=dekat.map(([id,r])=>{const s=Math.round((Date.parse(rentang(r)[1])-Date.parse(h))/864e5);return'<div class="item">'+info(r)+'<span class="tag'+(s<0?' Terlambat':'')+'" style="color:'+(s<0?'#fff':'var(--fg)')+'">'+(s<0?'Lewat '+-s+' hari':s?s+' hari lagi':'Hari ini')+'</span>'+cek(id,r)+'</div>'}).join('')||'<small>Belum ada deadline. Tambahkan lewat tab Input.</small>';
+  const hr=Array.from({length:14},(_,i)=>iso(Date.parse(h)+i*864e5));
+  const areas=[...new Set(semua.map(([,r])=>r.area||'Lainnya'))];
+  $('panas').innerHTML='<tr><th></th>'+hr.map(d=>'<th>'+Number(d.slice(8))+'</th>').join('')+'</tr>'+(areas.length?areas:['Belum ada']).map(a=>'<tr><th>'+esc(a)+'</th>'+hr.map(d=>{const c=semua.filter(([,r])=>{const x=rentang(r);return!r.beres&&(r.area||'Lainnya')===a&&x&&d>=x[0]&&d<=x[1]}).length;return'<td class="h'+(c>1?' l2':c?' l1':'')+'">'+(c||'')+'</td>'}).join('')+'</tr>').join('');
+  $('hariIni').innerHTML=semua.filter(([,r])=>statusTugas(r)==='Berjalan').map(([id,r])=>'<div class="item">'+info(r)+cek(id,r)+'</div>').join('')||kosong('Tidak ada jadwal untuk hari ini.');
+  const per={};semua.forEach(([,r])=>{if(!r.beres){const k=r.nama||'Belum ditentukan';per[k]=(per[k]||0)+1}});
+  $('orang').innerHTML=Object.entries(per).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="item"><span>'+esc(k)+'</span><b>'+v+'</b></div>').join('')||kosong('Belum ada tugas aktif.');
+  $('daftar').innerHTML=semua.map(([id,r])=>'<div class="item">'+cek(id,r)+'<span style="flex:1">'+info(r)+'<br>'+tag(r)+'</span>'+(bolehTulis?'<button data-ubah="'+esc(id)+'">Ubah</button><button data-hapus="'+esc(id)+'">'+(yakin===id?'Yakin?':'Hapus')+'</button>':'')+'</div>').join('')||kosong('Belum ada pekerjaan. Isi form untuk menambahkan.');
+  const hk=hariKalender();
+  $('gantt').innerHTML='<tr><th>Pekerjaan</th>'+hk.map(d=>'<th style="'+(d===h?'color:var(--or)':'')+'">'+Number(d.slice(8))+(d.endsWith('-01')||d===hk[0]?'<br>'+fmt(d,{month:'short'}):'')+'</th>').join('')+'</tr>'+semua.map(([,r])=>{const x=rentang(r);return'<tr><td class="nm">'+esc(r.kerja)+'<br><small>'+esc(r.nama)+'</small></td>'+hk.map(d=>'<td class="h'+(x&&d>=x[0]&&d<=x[1]?' l2':'')+'"></td>').join('')+'</tr>'}).join('');
+  for(const k in atur)if($(k)!==document.activeElement)$(k).value=atur[k];
+  ['simpan','judul','dari','sampai',...FIELD].forEach(k=>$(k).disabled=!bolehTulis||!siap);
+}
+function rute(){
+  const v={input:'Input pekerjaan',jadwal:'Jadwal'},id=v[location.hash.slice(1)]?location.hash.slice(1):'ringkasan';
+  ['ringkasan','input','jadwal'].forEach(s=>$(s).hidden=s!==id);
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id));
+  $('hal').textContent=v[id]||'Ringkasan';
+}
+function tulis(id,kerja){
+  if(!db){try{localStorage.setItem(KEY,JSON.stringify([...data]));localStorage.setItem(KEY+'Atur',JSON.stringify(atur));$('status').textContent='Tersimpan di perangkat ini'}catch{$('status').textContent='Tidak bisa menyimpan'}return}
+  $('status').textContent='Menyimpan…';
+  antre.set(id,(antre.get(id)||Promise.resolve()).then(kerja).then(()=>$('status').textContent='Tersimpan').catch(()=>$('status').textContent='Gagal menyimpan. Coba lagi.'));
+}
+function resetForm(){edit=null;FIELD.forEach(k=>$(k).value='');$('galat').textContent='';$('batal').hidden=true;$('judulForm').textContent='Tambah pekerjaan';$('simpan').textContent='Simpan pekerjaan'}
+$('simpan').onclick=()=>{
+  const v=Object.fromEntries(FIELD.map(k=>[k,$(k).value.trim()]));
+  if(!v.kerja){$('galat').textContent='Isi dulu nama pekerjaannya.';return}
+  if(v.tglMulai&&v.tglSelesai&&v.tglSelesai<v.tglMulai){$('galat').textContent='Tanggal selesai tidak boleh sebelum tanggal mulai.';return}
+  const id=edit||Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const row={...(data.get(id)||{dibuat:Date.now()}),...v};
+  data.set(id,row);tulis(id,()=>db.doc('tugas/'+id).set(row));resetForm();render();
+};
+$('batal').onclick=resetForm;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const {cek:c,ubah:u,hapus:x}=b.dataset;
+  if(c&&data.has(c)){pop=c;setTimeout(()=>pop=null,450);const row={...data.get(c),beres:!data.get(c).beres};data.set(c,row);tulis(c,()=>db.doc('tugas/'+c).set(row))}
+  else if(u&&data.has(u)){edit=u;FIELD.forEach(k=>$(k).value=data.get(u)[k]||'');$('batal').hidden=false;$('judulForm').textContent='Ubah pekerjaan';$('simpan').textContent='Simpan perubahan';$('kerja').focus()}
+  else if(x){if(yakin!==x){yakin=x;setTimeout(()=>{yakin=null;render()},3000)}else{data.delete(x);tulis(x,()=>db.doc('tugas/'+x).delete());if(edit===x)resetForm()}}
+  else return;
+  render();
+});
+['judul','dari','sampai'].forEach(k=>$(k).onchange=e=>{if(!e.target.value)return;atur[k]=e.target.value;tulis('atur',()=>db.doc('pengaturan/utama').set({...atur}));render()});
+$('unduh').onclick=async()=>{
+  try{
+    const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Target Kerja',{views:[{state:'frozen',xSplit:4,ySplit:2}]}),hk=hariKalender();
+    ws.addRow([atur.judul.toUpperCase()]).font={bold:true,size:16};
+    ws.addRow(['No','Penanggung Jawab','Area','Pekerjaan','Mulai','Selesai','Status',...hk.map(d=>fmt(d))]).font={bold:true};
+    ws.columns.forEach((c,i)=>c.width=[5,20,16,40,12,12,13][i]||7);
+    urut().forEach(([,r],i)=>{const row=ws.addRow([i+1,r.nama,r.area,r.kerja,r.tglMulai,r.tglSelesai,statusTugas(r)]),x=rentang(r);
+      hk.forEach((d,j)=>{if(x&&d>=x[0]&&d<=x[1])row.getCell(8+j).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE25303'}}})});
+    await downloads.save({filename:'target-kerja-kafe.xlsx',data:new Blob([await wb.xlsx.writeBuffer()])});
+  }catch{$('status').textContent='File tidak diunduh.'}
+};
+addEventListener('hashchange',()=>document.startViewTransition&&!tenang.matches?document.startViewTransition(rute):rute());
+$('tgl').textContent=fmt(kini(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+rute();render();
+(async()=>{
+  const c=window.claude;
+  c?.use('downloads').then(d=>{downloads=d;$('unduh').hidden=!(d&&window.ExcelJS)});
+  db=c?await c.use('db'):null;
+  if(!db){
+    try{(JSON.parse(localStorage.getItem(KEY))||[]).forEach(([k,v])=>data.set(k,v));Object.assign(atur,JSON.parse(localStorage.getItem(KEY+'Atur')))}catch{}
+    siap=true;$('status').textContent='Mode perangkat ini';$('catatan').textContent='Data hanya tersimpan di browser ini.';render();return;
+  }
+  const user=await c.use('user');
+  if((await user?.can('data.write'))===false){bolehTulis=false;$('catatan').textContent='Kamu hanya bisa melihat data ini.'}
+  const putus=()=>$('status').textContent='Sambungan data terputus. Muat ulang halaman.';
+  db.doc('pengaturan/utama').onSnapshot(s=>{if(s.exists){Object.assign(atur,s.data());render()}},putus);
+  db.collection('tugas').onSnapshot(s=>{
+    data.clear();s.docs.forEach(d=>data.set(d.id,{...d.data()}));
+    if(!siap){siap=true;$('status').textContent='Tersimpan'}
+    render();
+  },putus);
+})();
+</script></body></html>
